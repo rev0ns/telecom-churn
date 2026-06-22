@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: .
+    container_name: telecom-churn-backend
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    networks:
+      - churn-network
+
+  frontend:
+    build: .
+    container_name: telecom-churn-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_HOST=backend
+      - API_PORT=8000
+    command: streamlit run app/client.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - backend
+    networks:
+      - churn-network
+
+networks:
+  churn-network:
+    driver: bridge

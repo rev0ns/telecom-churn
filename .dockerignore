@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+.DS_Store
+.git
+.gitignore
+model.html
+model.pdf
+data/
+catboost_info/
+.venv/
+venv/
+notebooks/
