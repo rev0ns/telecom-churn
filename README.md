@@ -16,7 +16,7 @@ ML-сервис для предсказания оттока клиентов (C
 
 ```bash
 # Клонировать репозиторий
-git clone <repo-url>
+git clone https://github.com/rev0ns/telecom-churn.git
 cd telecom-churn
 
 # Запустить оба сервиса
